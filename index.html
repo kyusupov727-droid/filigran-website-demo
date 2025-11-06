@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<meta property="og:image" content="/logo-512.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FILIGRAN INC. - Global Distribution Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        overflow-x: hidden;
+      }
+      body.overflow-hidden {
+        overflow: hidden;
+      }
+      .animated-element {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      .animated-element.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .form-input:focus + .form-label,
+      .form-input:not(:placeholder-shown) + .form-label {
+        transform: translateY(-1.5rem) scale(0.8);
+        color: #B91C1C;
+      }
+
+      /* Staggered Animation Items */
+      .stagger-container.is-visible .stagger-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .stagger-item {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+
+      /* Timeline Card & Line Animation */
+      .timeline-card {
+        opacity: 0;
+        transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      .timeline-card[data-direction="left"] { transform: translateX(-30px); }
+      .timeline-card[data-direction="right"] { transform: translateX(30px); }
+      .timeline-card.is-visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .timeline-line-progress {
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      .animated-element.is-visible .timeline-line-progress {
+        transform: scaleY(1);
+      }
+      .timeline-card.is-visible .stagger-item:nth-child(1) { transition-delay: 0.2s; }
+      .timeline-card.is-visible .stagger-item:nth-child(2) { transition-delay: 0.3s; }
+      .timeline-card.is-visible .stagger-item:nth-child(3) { transition-delay: 0.4s; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
